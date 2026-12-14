@@ -18,6 +18,9 @@ int arayuzSayac = 0;
 
 void setup() 
 {
+  Wire.begin(); // I2C iletişimi başlatıldı
+  Wire.setClock(100000); // 3.3V Pro Mini kararlılığı için hız düşürüldü
+
   Serial.begin(9600);
   BTSerial.begin(9600);
     // OLED ekran başlatma
@@ -45,9 +48,10 @@ void loop()
       delay(1000);
     }
     String gelenVeri = BTSerial.readStringUntil('\n');
+    gelenVeri.trim();             // CR/LF ve boşlukları temizle
+    gelenVeri.replace("\"", "");  // Eğer veride çift tırnak varsa sil
     Serial.println("Gelen saat: " + gelenVeri);
     if(gelenVeri=="b"){gelenVeri="...";arayuzSayac+=1;}
-    gelenVeri.replace("\"", "");  // Eğer veride çift tırnak varsa sil
 
     if(arayuzSayac==0)
     {
