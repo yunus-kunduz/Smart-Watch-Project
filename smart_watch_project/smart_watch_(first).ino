@@ -78,13 +78,16 @@ if (gelenVeri.length() >= 5 && gelenVeri.indexOf(':') == 2)
 { 
 currentHour = gelenVeri.substring(0, 2).toInt();
 currentMinute = gelenVeri.substring(3, 5).toInt();
-
-lastReceivedTime = millis(); // Geçerli veri geldiyse zamanı güncelle
 } 
 else if(gelenVeri.length() > 0 && gelenVeri != "b") 
 { 
 // Saat formatında olmayan diğer mesajlar (bildirimler/metinler)
 oledYazdir(gelenVeri);
+}
+
+// Boş olmayan her mesaj bağlantının canlı olduğunu gösterir.
+if(gelenVeri.length() > 0) {
+  lastReceivedTime = millis();
 }
 }
 
